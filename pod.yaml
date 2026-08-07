@@ -1,4 +1,5 @@
 kind: Pod
+#APIVersion
 apiVersion: v1
 metadata:
   generateName: php7-1-
