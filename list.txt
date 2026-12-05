@@ -1,0 +1,97 @@
+cluster/rbac/readonly_role.yaml|Create A Role granting get and list access to pods
+cluster/rbac/readonly_rolebinding.yaml|Create A RoleBinding attaching the read-only role to a user
+workloads/deployments/web_deployment.yaml|Create A Deployment with rolling updates and readiness probes
+workloads/statefulsets/postgres_statefulset.yaml|Create A StatefulSet with stable network identity and storage
+workloads/daemonsets/log_collector_daemonset.yaml|Create A DaemonSet running a log agent on every node
+workloads/jobs/db_migration_job.yaml|Create A Job executing a one-time database schema migration
+workloads/cronjobs/nightly_cleanup_cronjob.yaml|Create A CronJob running a scheduled daily cleanup task
+networking/services/web_clusterip_service.yaml|Create A ClusterIP Service exposing internal pod endpoints
+networking/services/ingress_nodeport_service.yaml|Create A NodePort Service for external node access
+networking/ingress/app_ingress.yaml|Create An Ingress routing host traffic to the web service
+networking/networkpolicies/default_deny_ingress.yaml|Create A NetworkPolicy denying all incoming pod traffic by default
+networking/networkpolicies/allow_frontend_to_api.yaml|Create A NetworkPolicy allowing frontend pods to reach API pods
+openshift/routes/edge_tls_route.yaml|Create An OpenShift Route with edge TLS termination
+openshift/routes/reencrypt_route.yaml|Create An OpenShift Route with re-encrypt TLS to backend pods
+openshift/security/restricted_scc.yaml|Create A SecurityContextConstraints manifest restricting privileged containers
+openshift/builds/s2i_nodejs_buildconfig.yaml|Create A BuildConfig for source-to-image Node.js builds
+openshift/imagestreams/app_imagestream.yaml|Create An ImageStream tracking container image tags in OpenShift
+config/configmaps/app_configmap.yaml|Create A ConfigMap holding non-sensitive application configuration keys
+config/secrets/db_credentials_secret.yaml|Create An Opaque Secret storing database connection credentials
+storage/pvc/app_data_pvc.yaml|Create A PersistentVolumeClaim requesting ReadWriteOnce block storage
+storage/pvc/shared_logs_pvc.yaml|Create A PersistentVolumeClaim requesting ReadWriteMany shared storage
+autoscaling/hpa/api_hpa.yaml|Create A HorizontalPodAutoscaler scaling API pods on CPU utilization
+resilience/pdb/api_pdb.yaml|Create A PodDisruptionBudget keeping at least two pods available
+security/serviceaccounts/pipeline_sa.yaml|Create A ServiceAccount for CI/CD deployment automation
+observability/probes/health_probe_deployment.yaml|Create A Deployment configured with liveness, readiness, and startup probes
+scheduling/affinity/zone_spread_deployment.yaml|Create A Deployment spreading replicas across availability zones
+scheduling/priority/high_priority_class.yaml|Create A PriorityClass for critical platform workloads
+scheduling/taints/gpu_taint_pod.yaml|Create A Pod with tolerations for dedicated GPU nodes
+scheduling/topologies/topology_spread_deployment.yaml|Create A Deployment using topologySpreadConstraints across zones
+networking/ingress/tls_ingress.yaml|Create An Ingress with TLS certificate secret termination
+networking/ingress/path_routing_ingress.yaml|Create An Ingress routing traffic across multiple backend services
+networking/networkpolicies/egress_dns_only.yaml|Create A NetworkPolicy allowing outbound DNS and HTTPS traffic only
+networking/networkpolicies/allow_same_namespace.yaml|Create A NetworkPolicy permitting communication within the same namespace
+workloads/deployments/canary_deployment.yaml|Create A Deployment configured for canary traffic splitting
+workloads/deployments/init_container_deployment.yaml|Create A Deployment with an init container waiting for dependencies
+workloads/statefulsets/redis_statefulset.yaml|Create A StatefulSet for clustered Redis data storage
+workloads/statefulsets/headless_service.yaml|Create A Headless Service backing StatefulSet pod DNS entries
+workloads/daemonsets/node_exporter_daemonset.yaml|Create A DaemonSet exposing host metrics on all worker nodes
+workloads/jobs/indexed_batch_job.yaml|Create An Indexed Job processing parallel batch partitions
+workloads/jobs/ttl_cleanup_job.yaml|Create A Job with ttlSecondsAfterFinished for automatic cleanup
+workloads/cronjobs/db_backup_cronjob.yaml|Create A CronJob scheduling recurring database dump backups
+workloads/cronjobs/report_generator_cronjob.yaml|Create A CronJob generating periodic summary reports
+config/configmaps/nginx_conf_configmap.yaml|Create A ConfigMap storing custom Nginx configuration files
+config/configmaps/env_properties_configmap.yaml|Create A ConfigMap supplying key-value environment properties
+config/secrets/registry_pull_secret.yaml|Create A DockerConfigJson Secret for private container registries
+config/secrets/tls_cert_secret.yaml|Create A TLS Secret holding certificate and private key pairs
+storage/pv/static_nfs_pv.yaml|Create A PersistentVolume backed by an NFS server export
+storage/pvc/database_data_pvc.yaml|Create A PersistentVolumeClaim sized for database storage
+storage/storageclasses/fast_ssd_sc.yaml|Create A StorageClass provisioning low-latency block volumes
+cluster/rbac/deployer_clusterrole.yaml|Create A ClusterRole managing deployments across namespaces
+cluster/rbac/deployer_clusterrolebinding.yaml|Create A ClusterRoleBinding assigning cluster-wide deployment rights
+cluster/quotas/object_count_quota.yaml|Create A ResourceQuota limiting pods, services, and secrets
+cluster/limits/container_resource_limit.yaml|Create A LimitRange enforcing minimum and maximum CPU limits
+cluster/namespaces/staging_namespace.yaml|Create A Namespace for isolated staging environment workloads
+autoscaling/hpa/custom_metric_hpa.yaml|Create A HorizontalPodAutoscaler scaling on requests per second
+autoscaling/hpa/worker_hpa.yaml|Create A HorizontalPodAutoscaler targeting queue worker pods
+resilience/pdb/database_pdb.yaml|Create A PodDisruptionBudget protecting quorum during voluntary drains
+resilience/pdb/ingress_pdb.yaml|Create A PodDisruptionBudget keeping ingress controllers resilient
+security/serviceaccounts/readonly_sa.yaml|Create A ServiceAccount with automountServiceAccountToken disabled
+security/podsecurity/restricted_pod.yaml|Create A Pod adhering to restricted Pod Security standards
+security/podsecurity/nonroot_deployment.yaml|Create A Deployment enforcing runAsNonRoot across all containers
+observability/probes/grpc_probe_deployment.yaml|Create A Deployment using gRPC health probes for service checks
+observability/probes/tcp_socket_pod.yaml|Create A Pod configured with TCP socket readiness checks
+openshift/routes/passthrough_tls_route.yaml|Create An OpenShift Route with passthrough TLS to the backend
+openshift/routes/canary_weight_route.yaml|Create An OpenShift Route splitting traffic between two services
+openshift/builds/docker_buildconfig.yaml|Create A BuildConfig building container images from a Dockerfile
+openshift/builds/binary_buildconfig.yaml|Create A BuildConfig accepting binary artifact uploads
+openshift/imagestreams/base_java_imagestream.yaml|Create An ImageStream mirroring base Java runtime images
+openshift/security/custom_scc.yaml|Create A SecurityContextConstraints profile for custom UID ranges
+openshift/templates/microservice_template.yaml|Create An OpenShift Template parameterizing a microservice stack
+openshift/deploymentconfigs/legacy_dc.yaml|Create A DeploymentConfig triggered by ImageStream tag changes
+networking/services/external_name_service.yaml|Create An ExternalName Service mapping to an external DNS host
+networking/services/session_affinity_service.yaml|Create A ClusterIP Service enabling client IP session affinity
+networking/endpoints/custom_endpointslice.yaml|Create An EndpointSlice mapping custom backend IP addresses
+workloads/deployments/graceful_termination_deployment.yaml|Create A Deployment with preStop hook and terminationGracePeriodSeconds
+workloads/deployments/strategy_recreate_deployment.yaml|Create A Deployment using Recreate update strategy
+workloads/statefulsets/kafka_statefulset.yaml|Create A StatefulSet for ordered broker instances and storage
+workloads/daemonsets/fluentbit_daemonset.yaml|Create A DaemonSet forwarding container logs to central storage
+workloads/jobs/parallel_worker_job.yaml|Create A Parallel Job running fixed completions across workers
+workloads/cronjobs/cert_expiry_check_cronjob.yaml|Create A CronJob checking TLS certificate expiration dates
+config/configmaps/otel_collector_configmap.yaml|Create A ConfigMap defining OpenTelemetry collector pipelines
+config/secrets/api_token_secret.yaml|Create An Opaque Secret storing external API access tokens
+storage/pvc/artifact_cache_pvc.yaml|Create A PersistentVolumeClaim for build artifact caching
+storage/storageclasses/retain_policy_sc.yaml|Create A StorageClass with Retain reclaim policy
+cluster/rbac/auditor_clusterrole.yaml|Create A ClusterRole granting read-only cluster audit access
+cluster/rbac/namespace_admin_role.yaml|Create A Role granting full resource control in one namespace
+cluster/quotas/storage_quota.yaml|Create A ResourceQuota capping total persistent volume storage
+cluster/limits/ephemeral_storage_limit.yaml|Create A LimitRange constraining ephemeral storage usage
+autoscaling/hpa/stabilization_hpa.yaml|Create A HorizontalPodAutoscaler with scale-down stabilization window
+resilience/pdb/worker_pdb.yaml|Create A PodDisruptionBudget allowing controlled node maintenance
+security/serviceaccounts/batch_runner_sa.yaml|Create A ServiceAccount scoped for scheduled batch jobs
+security/podsecurity/seccomp_runtime_pod.yaml|Create A Pod enabling RuntimeDefault seccomp profile
+observability/probes/startup_slow_app_deployment.yaml|Create A Deployment with startup probe for slow-starting apps
+scheduling/affinity/pod_antiaffinity_deployment.yaml|Create A Deployment with podAntiAffinity avoiding co-located replicas
+scheduling/affinity/node_selector_deployment.yaml|Create A Deployment using nodeSelector for targeted placement
+scheduling/priority/low_priority_batch_class.yaml|Create A PriorityClass for preemptible background batch jobs
+openshift/routes/custom_host_route.yaml|Create An OpenShift Route bound to a custom domain hostname
