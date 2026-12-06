@@ -2,7 +2,7 @@ name: Daily Generated Commit
 
 on:
   schedule:
-    - cron: "44 8 * * *"   # Adjust hour/minute per repo (UTC)
+    - cron: "23,47 * * * *"   # Adjust hour/minute per repo (UTC)
   workflow_dispatch:       # Allows manual "Run workflow" testing from the Actions tab
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
 
       - name: Commit and push changes
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
+          if [ "${SHOULD_COMMIT:-}" = "1" ]; then
            if [ -z "${GENERATED_COMMIT_MSG:-}" ]; then
              echo "Error: GENERATED_COMMIT_MSG is empty." >&2
              exit 1
