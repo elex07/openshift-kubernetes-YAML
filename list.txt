@@ -1,4 +1,3 @@
-cluster/rbac/readonly_rolebinding.yaml|Create A RoleBinding attaching the read-only role to a user
 workloads/deployments/web_deployment.yaml|Create A Deployment with rolling updates and readiness probes
 workloads/statefulsets/postgres_statefulset.yaml|Create A StatefulSet with stable network identity and storage
 workloads/daemonsets/log_collector_daemonset.yaml|Create A DaemonSet running a log agent on every node
