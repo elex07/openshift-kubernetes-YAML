@@ -1,4 +1,3 @@
-workloads/daemonsets/log_collector_daemonset.yaml|Create A DaemonSet running a log agent on every node
 workloads/jobs/db_migration_job.yaml|Create A Job executing a one-time database schema migration
 workloads/cronjobs/nightly_cleanup_cronjob.yaml|Create A CronJob running a scheduled daily cleanup task
 networking/services/web_clusterip_service.yaml|Create A ClusterIP Service exposing internal pod endpoints
@@ -92,3 +91,4 @@ scheduling/affinity/node_selector_deployment.yaml|Create A Deployment using node
 scheduling/priority/low_priority_batch_class.yaml|Create A PriorityClass for preemptible background batch jobs
 openshift/routes/custom_host_route.yaml|Create An OpenShift Route bound to a custom domain hostname
 storage/csi/encrypted_csi_driver.yaml|Create A Container Storage Interface driver configuration for encrypted volumes
+workloads/statefulsets/elasticsearch_statefulset.yaml|Create A StatefulSet for a distributed Elasticsearch cluster with persistent storage and headless service discovery
