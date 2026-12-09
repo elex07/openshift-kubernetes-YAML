@@ -1,8 +1,8 @@
-name: Daily Generated Commit
+name: Workflow openshift-kubernetes-YAML
 
 on:
-  schedule:
-    - cron: "23,47 * * * *"   # Adjust hour/minute per repo (UTC)
+  #schedule:
+  #  - cron: "23 19 * * *"   # Adjust hour/minute per repo (UTC)
   workflow_dispatch:       # Allows manual "Run workflow" testing from the Actions tab
 
 permissions:
