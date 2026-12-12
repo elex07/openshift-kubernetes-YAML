@@ -1,4 +1,3 @@
-networking/services/ingress_nodeport_service.yaml|Create A NodePort Service for external node access
 networking/ingress/app_ingress.yaml|Create An Ingress routing host traffic to the web service
 networking/networkpolicies/default_deny_ingress.yaml|Create A NetworkPolicy denying all incoming pod traffic by default
 networking/networkpolicies/allow_frontend_to_api.yaml|Create A NetworkPolicy allowing frontend pods to reach API pods
@@ -90,3 +89,4 @@ openshift/routes/custom_host_route.yaml|Create An OpenShift Route bound to a cus
 storage/csi/encrypted_csi_driver.yaml|Create A Container Storage Interface driver configuration for encrypted volumes
 workloads/statefulsets/elasticsearch_statefulset.yaml|Create A StatefulSet for a distributed Elasticsearch cluster with persistent storage and headless service discovery
 storage/pvc/dynamic_cephfs_pvc.yaml|Create A PersistentVolumeClaim requesting dynamic provisioning via a CephFS storage class
+storage/pvc/ephemeral_scratch_pvc.yaml|Create an ephemeral scratch storage PersistentVolumeClaim for fast pod caching
